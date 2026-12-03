@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#09090C">
+<meta name="robots" content="noindex, nofollow">
+<title>Debriefing · Black do Plantonista 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: fechamento de caixa da Black para o Vitor e o Caitto, lido no celular
+   IDEA o app Copiloto do projeto: um painel de plantão, vidro escuro, número grande e fino, cor só como sinal
+   PICTURE no topo, o monitor do resultado: R$ 119 mil e a barra de para onde foi cada real vendido
+   COLOUR fundo #09090C fixo, tinta #F7F7F8; teal = o que sobrou ou deu certo, azul = anúncio, magenta = custo e alerta
+   TYPE Geist (300 nos números grandes, 500 nos títulos) + Geist Mono nos rótulos curtos, como no app
+   LAYOUT celular: uma coluna de cartões de vidro e barra de navegação flutuante; desktop: até 1120px, cartões em duas colunas */
+:root{color-scheme:dark;--bg:#09090C;--ink:#F7F7F8;--ink2:#C6C6CE;--mute:#8A8A95;--mute2:#5C5C67;--teal:#4CC9B6;--blue:#7C93FF;--blue2:#4E5FB8;--mag:#F0579A;--mag2:#9E3A68;--vio:#A47CFF;--gray:#3A3A44;--glass:rgba(255,255,255,.05);--glass2:rgba(255,255,255,.09);--edge:rgba(255,255,255,.12);--hi:rgba(255,255,255,.22);--sans:"Geist","Helvetica Neue",Helvetica,Arial,sans-serif;--mono:"Geist Mono",ui-monospace,SFMono-Regular,Menlo,monospace}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--bg);scroll-behavior:smooth;scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:clip}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+.amb{position:fixed;inset:0;pointer-events:none;z-index:0;background:radial-gradient(60vmax 50vmax at -10% -8%,rgba(110,60,230,.30),transparent 60%),radial-gradient(50vmax 40vmax at 110% 18%,rgba(200,60,140,.20),transparent 60%),radial-gradient(60vmax 40vmax at 30% 120%,rgba(50,90,220,.22),transparent 60%)}
+.grain{position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.05;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.wrap{position:relative;z-index:1;max-width:1120px;margin:0 auto;padding:max(18px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) 120px max(16px,env(safe-area-inset-left))}
+.top{display:flex;align-items:center;gap:12px;margin-bottom:22px}
+.logo{width:40px;height:40px;border-radius:12px;background:linear-gradient(180deg,#fff,#E4E4EA);display:grid;place-items:center;flex:none;box-shadow:0 8px 24px -10px rgba(255,255,255,.35)}
+.logo svg{width:22px;height:22px}
+.top .t{flex:1}
+.top strong{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:500;font-size:1.06rem;letter-spacing:-.01em}
+.top small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--mute);font-size:.82rem}
+.tag{font-family:var(--mono);font-size:.72rem;color:var(--ink2);border:1px solid var(--edge);border-radius:999px;padding:6px 11px;white-space:nowrap;display:inline-flex;align-items:center;gap:7px}
+.tag i{width:7px;height:7px;border-radius:50%;background:var(--teal);box-shadow:0 0 10px var(--teal)}
+h1{font-size:clamp(2rem,6.4vw,3.1rem);line-height:1.04;letter-spacing:-.035em;font-weight:500;margin:0 0 10px;text-wrap:balance;max-width:20ch}
+.lead{color:var(--ink2);margin:0 0 22px;max-width:62ch}
+.card{position:relative;border-radius:22px;padding:18px;background:linear-gradient(140deg,var(--glass2),var(--glass));border:1px solid var(--edge);box-shadow:inset 0 1px 0 var(--hi),inset 0 -1px 0 rgba(0,0,0,.3),0 24px 50px -36px rgba(0,0,0,.9);overflow:hidden}
+.card::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(115deg,rgba(255,255,255,.10),rgba(255,255,255,.02) 32%,transparent 55%)}
+.card>*{position:relative}
+.eb{font-family:var(--mono);font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);margin:0}
+.hero{border-radius:26px;padding:20px}
+.hero .row{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.big{font-weight:300;font-size:clamp(3rem,13vw,5.2rem);line-height:.95;letter-spacing:-.055em;margin:14px 0 6px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.big .u{font-size:.32em;color:var(--mute);letter-spacing:0;margin-right:6px;font-weight:400}
+.sub{color:var(--ink2);margin:0;font-size:.95rem}
+.stack{display:flex;height:22px;border-radius:999px;overflow:hidden;margin:20px 0 14px;gap:2px;background:rgba(255,255,255,.04)}
+.stack span{display:block;height:100%;transform-origin:left;animation:grow .9s cubic-bezier(.22,.8,.24,1) both}
+@keyframes grow{from{transform:scaleX(0)}}
+.leg{display:grid;gap:2px;margin:0;padding:0;list-style:none}
+.leg li{display:grid;grid-template-columns:12px 1fr auto auto;gap:10px;align-items:center;padding:7px 0;border-top:1px solid rgba(255,255,255,.06);font-size:.92rem}
+.leg li:first-child{border-top:0}
+.dot{width:10px;height:10px;border-radius:3px}
+.leg .v{font-variant-numeric:tabular-nums;white-space:nowrap}
+.leg .p{font-family:var(--mono);font-size:.78rem;color:var(--mute);width:3.6em;text-align:right}
+.leg li.res{font-weight:500}
+.leg li.res .v{color:var(--teal)}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.stat{border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:4px}
+.stat .n{font-weight:300;font-size:2.1rem;line-height:1;letter-spacing:-.05em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.stat .l{font-size:.8rem;color:var(--mute)}
+.stat .n.t{color:var(--teal)}
+.g{display:grid;gap:12px}
+.mt{margin-top:12px}
+section{padding-top:44px}
+.sh{margin:0 0 14px}
+h2{font-size:clamp(1.45rem,4.6vw,2rem);line-height:1.1;letter-spacing:-.03em;font-weight:500;margin:6px 0 6px;text-wrap:balance;max-width:28ch}
+.sh p.d{color:var(--mute);margin:0;max-width:64ch;font-size:.95rem}
+h3{font-size:1.05rem;font-weight:500;letter-spacing:-.01em;margin:0 0 4px}
+.card p{margin:0}
+.note{color:var(--mute);font-size:.88rem;line-height:1.45}
+.mt8{margin-top:8px}
+.list{display:flex;flex-direction:column}
+.li{display:grid;grid-template-columns:1fr auto;gap:4px 12px;align-items:baseline;padding:11px 0;border-top:1px solid rgba(255,255,255,.07)}
+.li:first-child{border-top:0;padding-top:2px}
+.li .k{font-size:.95rem}
+.li .k small{display:block;color:var(--mute);font-size:.8rem;margin-top:1px}
+.li .v{font-variant-numeric:tabular-nums;white-space:nowrap;text-align:right}
+.li .v small{display:block;color:var(--mute);font-size:.78rem}
+.li.tot{border-top:1px solid var(--edge)}
+.li.tot .k,.li.tot .v{font-weight:500}
+.chip{display:inline-block;font-family:var(--mono);font-size:.72rem;padding:3px 8px;border-radius:999px;border:1px solid var(--edge);color:var(--ink2);white-space:nowrap}
+.chip.ok{color:var(--teal);border-color:rgba(76,201,182,.35);background:rgba(76,201,182,.08)}
+.chip.bad{color:var(--mag);border-color:rgba(240,87,154,.35);background:rgba(240,87,154,.08)}
+.chip.vio{color:var(--vio);border-color:rgba(164,124,255,.4);background:rgba(164,124,255,.1)}
+.bar{grid-column:1/-1;height:6px;border-radius:999px;background:rgba(255,255,255,.06);overflow:hidden;margin-top:2px}
+.bar i{display:block;height:100%;border-radius:999px;background:var(--blue)}
+.bar i.t{background:var(--teal)}
+.bar i.m{background:var(--mag)}
+.waves{display:grid;gap:12px}
+.wave .head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px}
+.wave .num{font-weight:300;font-size:2.6rem;letter-spacing:-.05em;line-height:1;font-variant-numeric:tabular-nums;white-space:nowrap}
+.wave .num small{font-size:.9rem;color:var(--mute);letter-spacing:0;margin-left:6px;font-weight:400}
+.wtrack{grid-column:1/-1;position:relative;height:10px;border-radius:3px;background:rgba(255,255,255,.04)}
+.wtrack i{position:absolute;top:0;height:100%;border-radius:3px}
+.two{display:grid;gap:12px}
+.rowc{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.mid{font-weight:300;font-size:3rem;line-height:1;letter-spacing:-.05em;margin:10px 0 6px;font-variant-numeric:tabular-nums}
+.mid small{font-size:.95rem;color:var(--mute);letter-spacing:0;margin-left:6px;font-weight:400}
+ul.pts{margin:10px 0 0;padding-left:18px;color:var(--ink2);font-size:.94rem}
+ul.pts li{margin:0 0 7px}
+.cmp{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:0 16px;font-variant-numeric:tabular-nums}
+.cmp div{padding:9px 0;border-top:1px solid rgba(255,255,255,.07);white-space:nowrap}
+.cmp .h{border-top:0;color:var(--mute);font-size:.8rem;padding-top:0}
+.cmp .r{text-align:right}
+.cmp .hi{color:var(--mag)}
+.cmp .hk{color:var(--teal)}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;font-weight:500;min-height:44px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-weight:300;font-size:1.4rem;color:var(--mute)}
+details[open] summary::after{content:"−"}
+.fontes{margin:6px 0 0;padding-left:18px;color:var(--ink2);font-size:.92rem}
+.fontes li{margin-bottom:8px}
+footer{color:var(--mute2);font-size:.8rem;margin-top:36px}
+.nav{position:fixed;left:50%;transform:translateX(-50%);bottom:max(14px,env(safe-area-inset-bottom));z-index:5;width:min(460px,calc(100% - 28px));display:grid;grid-template-columns:repeat(5,1fr);padding:6px;border-radius:999px;background:rgba(18,18,22,.86);border:1px solid var(--edge);box-shadow:inset 0 1px 0 var(--hi),0 20px 40px -18px rgba(0,0,0,.9);backdrop-filter:blur(22px) saturate(170%);-webkit-backdrop-filter:blur(22px) saturate(170%)}
+.nav a{display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 2px 7px;border-radius:999px;color:var(--mute);text-decoration:none;font-size:.66rem;min-height:44px;transition:color .2s,background .25s}
+.nav a svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.nav a.on{color:var(--ink);background:rgba(255,255,255,.14);box-shadow:inset 0 1px 0 var(--hi)}
+.nav a:focus-visible{outline:2px solid var(--vio);outline-offset:2px}
+@media (min-width:860px){
+  .heroG{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:12px;align-items:stretch}
+  .heroG .stats{grid-auto-rows:1fr}
+  .heroG .stat .n{margin-top:auto;font-size:3rem}
+  .heroG .stat{padding:18px}
+  .two{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .waves{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .g4{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media (max-width:859px){.heroG>.stats{margin-top:12px}}
+@media (max-width:380px){.stat .n{font-size:1.8rem}.leg li{font-size:.86rem}}
+</style>
+</head>
+<body>
+<div class="amb"></div><div class="grain"></div>
+<div class="wrap">
+
+<header class="top">
+  <div class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h4l2.5-6 4 13 3-9 2 2h4.5"/></svg></div>
+  <div class="t"><strong>Debriefing da Black</strong><small>Black do Plantonista 2026</small></div>
+  <span class="tag"><i></i>fechado 03/12</span>
+</header>
+
+<main>
+<section id="resumo" style="padding-top:0">
+  <h1>A Black vendeu R$ 169,5 mil e deixou R$ 119,5 mil limpos</h1>
+  <p class="lead">Três ondas, de 04/11 a 02/12: a Black dos alunos, a Black geral e o dia do ECG vitalício. 85 vendas ficaram depois dos reembolsos. Cada real investido voltou R$ 4,52 limpos.</p>
+
+  <div class="heroG">
+    <div class="card hero">
+      <div class="row"><p class="eb">Resultado da Black</p><span class="chip ok">ROI 4,52</span></div>
+      <p class="big"><span class="u">R$</span>119.485</p>
+      <p class="sub">depois de anúncio, impostos, API, ferramentas e taxa da Hotmart</p>
+      <div class="stack" id="stack" role="img" aria-label="Para onde foi cada real vendido"></div>
+      <p class="eb" style="margin-bottom:6px">Para onde foi cada real vendido</p>
+      <ul class="leg" id="leg"></ul>
+    </div>
+    <div class="stats">
+      <div class="card stat"><span class="l">Faturamento bruto</span><span class="n">169,5 mil</span><span class="l">R$ 161,5 mil já recebidos</span></div>
+      <div class="card stat"><span class="l">Vendas que ficaram</span><span class="n">85</span><span class="l">89 aprovadas, 4 reembolsos</span></div>
+      <div class="card stat"><span class="l">ROAS no bruto</span><span class="n t">7,71</span><span class="l">Black inteira · 4,89 na geral</span></div>
+      <div class="card stat"><span class="l">Investimento</span><span class="n">26,4 mil</span><span class="l">tráfego, impostos, API e ferramentas</span></div>
+    </div>
+  </div>
+  <p class="note mt">Ainda faltam entrar R$ 7.974,80 de 4 vendas no Pix parcelado; o resultado já conta com eles. O imposto sobre faturamento é estimado em 6%, a alíquota que o Vitor passou. O resto é medido.</p>
+</section>
+
+<section id="meta">
+  <div class="sh"><p class="eb">Meta × realizado</p><h2>A venda passou da meta nas duas ondas, gastando menos que o aprovado</h2></div>
+  <div class="card"><div class="list" id="metaL"></div></div>
+  <p class="note mt">Leads abaixo da conta porque a verba não foi toda gasta: o lead que passou de R$ 10 foi cortado em 09/11. Metas de 20/10, 02/11 e 06/11, no grupo VSL.</p>
+</section>
+
+<section id="ondas">
+  <div class="sh"><p class="eb">As três ondas</p><h2>A geral fez dois terços do dinheiro; os alunos converteram 1,6 vez mais</h2><p class="d">Conversão sobre o público de cada onda. Os alunos e o dia do ECG não tiveram anúncio.</p></div>
+  <div class="waves" id="waves"></div>
+  <div class="card mt">
+    <h3>Quando a venda saiu</h3>
+    <p class="note">28 das 67 vendas do Clube saíram nas duas noites de live, em verde. As outras 39 vieram do carrinho longo: privado, grupo, página e anúncio.</p>
+    <div class="list mt8" id="quando"></div>
+  </div>
+</section>
+
+<section id="alunos">
+  <div class="sh"><p class="eb">Onda 1 · Black dos alunos</p><h2>Quem estava na live comprou; a perda veio antes, na chegada ao grupo</h2><p class="d">Funil do debriefing de 10/11, aprovado pelo Vitor, com as vendas atualizadas até 02/12.</p></div>
+  <div class="two">
+    <div class="card"><div class="list" id="funil1"></div></div>
+    <div class="g">
+      <div class="card"><h3>A maior perda</h3><p class="note">68% da base não entrou no grupo, e 62% do grupo não foi à live, numa quarta à noite, quando esse público dá plantão.</p></div>
+      <div class="card"><h3>Quem compra já tinha mexido</h3><p class="note">Os 15 compradores do carrinho tocaram em botão de disparo ao menos 2 vezes. Dos 369 que nunca tocaram, nenhum comprou.</p></div>
+      <div class="card"><h3>Depois do carrinho, de 15 para 25 vendas</h3><p class="note">10 vendas até 18/11: 5 no privado (3 com cupom de 10%), 3 pela página, 2 sem rastreio. Bruto R$ 49.579,24, líquido R$ 45.742,39, sem anúncio e sem nenhum reembolso.</p><div class="list mt8" id="org1"></div></div>
+    </div>
+  </div>
+  <div class="two mt">
+    <div class="card"><span class="chip">Debriefing de 10/11</span><ul class="pts"><li>A live converteu: ~11% do pico comprou na noite.</li><li>O produto teve ~10 min de 1h42; o preço só apareceu em 01:31.</li><li>A urgência caiu ao vivo, quando o prazo virou "até sábado".</li><li>Os 5 abandonos do Clube ficaram fora da recuperação automática.</li></ul></div>
+    <div class="card"><span class="chip ok">O que mudou na geral</span><ul class="pts"><li>Pitch refeito: o Clube como roteiro do plantão em 4 pilares, com os dois apps em vídeo.</li><li>Uma meia-noite só: apps vitalícios e acesso extra até 23h59 de 11/11.</li><li>Abandono tratado no privado, pelo Caitto e, desde 18/11, pelo Zé da Venda.</li><li>Noite da geral: 19 vendas sobre ~150 pessoas no pico.</li></ul></div>
+  </div>
+</section>
+
+<section id="canais">
+  <div class="sh"><p class="eb">Resultado por canal</p><h2>A live e o WhatsApp venderam mais da metade; o anúncio de venda direta, 11%</h2><p class="d">Último clique, pelo link de cada venda. Quem veio da captação e comprou na live, no grupo ou no privado conta lá.</p></div>
+  <div class="card"><div class="list" id="canaisL"></div></div>
+</section>
+
+<section id="anuncio">
+  <div class="sh"><p class="eb">Captação paga</p><h2>Na Black geral, cada R$ 1 de anúncio voltou R$ 4,89 em venda</h2><p class="d">Todo o anúncio foi para a geral: R$ 107.540,63 de venda sobre R$ 21.982,12 de anúncio. Com o imposto do Meta no custo, 4,30.</p></div>
+  <div class="two">
+    <div class="card"><h3>Campanhas</h3><p class="note">Lead a R$ 7,78, abaixo da meta de R$ 8. Por pessoa única vinda do anúncio (1.443), R$ 9,45.</p><div class="list mt8" id="camp"></div></div>
+    <div class="g">
+      <div class="card"><h3>O gargalo da venda direta é a página</h3><p class="note">Quem clica chega nos dois casos. O que muda é o pedido: cadastro de graça converte 18,2%; R$ 2.597 a frio, 0,24%.</p>
+        <div class="cmp mt8" id="cmp"></div></div>
+      <div class="card"><h3>A venda direta é a minoria</h3><p class="note">O anúncio de venda fez 7 das 42 vendas da geral. As outras 35 saíram pela live, pelo grupo, pelo privado, pela API, pela página e pela bio. Custo por venda com imposto do Meta: R$ 595,77.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="whatsapp">
+  <div class="sh"><p class="eb">WhatsApp, X1 e downsell</p><h2>A API custou R$ 793 e trouxe 18 vendas pelo próprio link</h2><p class="d">R$ 28,91 de venda por real. O custo é o relatório de cobrança da Meta, com os 13,83% de imposto que ela soma na fatura; bate com os R$ 805,29 cobrados no cartão desde setembro.</p></div>
+  <div class="card"><div class="list" id="api"></div></div>
+  <p class="note mt">Mais 1.809 mensagens saíram grátis, dentro da janela de atendimento.</p>
+  <div class="g g3 mt">
+    <div class="card"><span class="chip">Grupos</span><p class="mid">12<small>vendas</small></p><h3>R$ 30.247 pelo link do grupo</h3><p class="note">1.679 pessoas no grupo da geral e 221 no dos alunos. O grupo da geral só recebeu lembretes e oferta.</p></div>
+    <div class="card"><span class="chip">X1 e Zé da Venda</span><p class="mid">17<small>vendas</small></p><h3>R$ 31.304 no privado</h3><p class="note">O Zé da Venda, no ar desde 18/11, trabalhou 97 leads até 30/11: 170 mensagens e 45 links numerados.</p></div>
+    <div class="card"><span class="chip ok">Acesso extra</span><p class="mid">22<small>colegas</small></p><h3>liberados, custo zero</h3><p class="note">O presente do Clube: o comprador indica um colega. Não gera venda. Mais 3 pedidos em revisão.</p></div>
+  </div>
+  <div class="card mt">
+    <h3>Quem não levou o Clube comprou o ECG: 18 vendas e R$ 12,4 mil com R$ 92 de API</h3>
+    <div class="list mt8" id="down"></div>
+    <p class="note mt8">Fora daqui: as vendas do ECG pelo funil normal, que seguiu rodando no período.</p>
+  </div>
+</section>
+
+<section id="reembolsos">
+  <div class="sh"><p class="eb">Reembolsos</p><h2>4 reembolsos, todos na Black geral, 3 deles com cupom dado no privado</h2></div>
+  <div class="two">
+    <div class="card"><div class="list" id="reemb"></div></div>
+    <div class="stats">
+      <div class="card stat"><span class="l">Black inteira</span><span class="n">4,5%</span><span class="l">3,4% só os concluídos</span></div>
+      <div class="card stat"><span class="l">Black geral</span><span class="n" style="color:var(--mag)">8,7%</span><span class="l">ECG, média de 6 meses: 2,7%</span></div>
+      <div class="card stat"><span class="l">Com cupom do privado</span><span class="n" style="color:var(--mag)">3 de 11</span><span class="l">sem cupom: 1 de 35</span></div>
+      <div class="card stat"><span class="l">Chargeback</span><span class="n t">0</span><span class="l">nenhum nas 89</span></div>
+    </div>
+  </div>
+  <p class="note mt">A compra de 26/11 pediu reembolso no dia seguinte, sem ter usado o acesso extra. A garantia de 30 dias da geral corre até a metade de dezembro, então este número ainda pode mudar.</p>
+</section>
+
+<section id="dinheiro">
+  <div class="sh"><p class="eb">Investimento, ROI e resultado</p><h2>Para vender, a Black investiu R$ 26,4 mil e pagou R$ 13,4 mil de taxa à Hotmart</h2><p class="d">A taxa da Hotmart sai antes do líquido: é custo da venda, não investimento. Tudo o que saiu para vender: R$ 39.837,69.</p></div>
+  <div class="two">
+    <div class="card"><h3>Investimento</h3><div class="list mt8" id="inv"></div></div>
+    <div class="g">
+      <div class="card"><div class="rowc"><p class="eb">ROAS no bruto · geral</p><span class="chip">anúncio</span></div><p class="mid">4,89</p><p class="note">R$ 107.540,63 de venda ÷ R$ 21.982,12 de anúncio. Na Black inteira, 7,71.</p></div>
+      <div class="card"><div class="rowc"><p class="eb">ROI no líquido</p><span class="chip ok">no bolso</span></div><p class="mid" style="color:var(--teal)">4,52</p><p class="note">R$ 119.484,91 que sobraram ÷ R$ 26.414,84 investidos. Sem as ferramentas, 4,65.</p></div>
+    </div>
+  </div>
+  <div class="card mt">
+    <h3>Do bruto ao resultado</h3>
+    <div class="list mt8" id="wf"></div>
+  </div>
+</section>
+
+<section id="proximos">
+  <div class="sh"><p class="eb">O que fica</p><h2>O WhatsApp foi o canal mais barato; a live geral teve pouca gente</h2></div>
+  <div class="two">
+    <div class="card"><span class="chip ok">Funcionou</span><ul class="pts"><li>A live concentra a venda: 28 das 67 do Clube nas duas noites.</li><li>O carrinho longo rendeu outras 39, pelo privado, grupo e página.</li><li>WhatsApp é o canal mais barato: R$ 793 de API para 18 vendas.</li><li>Lead a R$ 7,78 numa BM nova, sem bloqueio.</li><li>O ECG em 24h fez R$ 7.146 com R$ 68 de API.</li></ul></div>
+    <div class="card"><span class="chip bad">Não funcionou</span><ul class="pts"><li>Comparecimento da live geral: ~150 de 1.679 no grupo (9%).</li><li>Venda direta por anúncio: R$ 1.158 por venda.</li><li>Reembolso da geral (8,7%) puxado pelo cupom do privado.</li><li>Medição incompleta: Utmify sem as contas novas e o Clube fora do pixel.</li><li>R$ 7.974,80 no Pix parcelado ainda a receber.</li></ul></div>
+  </div>
+  <div class="sh" style="margin-top:28px"><h2>Quatro ajustes antes da próxima venda</h2></div>
+  <div class="g g4">
+    <div class="card"><h3>Medir tudo</h3><p class="note">Ligar as contas Instituto VC 01 e 02 na Utmify e pôr o Clube no pixel. Hoje a origem de parte das vendas só sai do link de cada compra.</p></div>
+    <div class="card"><h3>Garantia de 7 dias</h3><p class="note">Os 30 dias esfriam a compra e aumentaram o reembolso, sobretudo em quem comprou com cupom do privado.</p></div>
+    <div class="card"><h3>Link numerado em todo canal</h3><p class="note">Live, grupo, API e privado, cada um com o seu link. Foi o que permitiu separar as 85 vendas por canal.</p></div>
+    <div class="card"><h3>Produto antes da live</h3><p class="note">Na onda 1, o produto teve ~10 min de 1h42. Mostrar o Clube por dentro antes e no começo da live.</p></div>
+  </div>
+  <div class="card mt" id="fontes">
+    <details><summary>De onde vem cada número</summary>
+    <ul class="fontes">
+      <li>Vendas, taxas e reembolsos: eventos da Hotmart, conferidos venda a venda com a API de histórico da Hotmart. A Utmify confere o Clube: 66 aprovadas e 4 reembolsadas.</li>
+      <li>Um Pix direto de R$ 1.998, contado na noite de 04/11 como no debriefing da onda 1.</li>
+      <li>Onda 1: funil e leitura do debriefing de 10/11, aprovado pelo Vitor. O pico da live (~80) foi contado no grupo e não deu para auditar.</li>
+      <li>Anúncio: Meta Ads, contas Instituto VC 01 e 02, de 29/10 a 02/12. Imposto do Meta de 13,83%, medido na fatura da BM.</li>
+      <li>API do WhatsApp: relatório de cobrança da Meta por dia, mais os 13,83% de imposto da fatura; confere com as cobranças no cartão.</li>
+      <li>Leads, grupos, Zé da Venda e acesso extra: tabelas da Black e do CRM no Supabase.</li>
+      <li>Imposto sobre faturamento: 6%, dito pelo Vitor em 26/09 (estimado). Ferramentas: mensalidade de R$ 600 de Claude e Vercel, fechada em 02/11.</li>
+      <li>Nenhum nome, e-mail ou telefone de comprador aparece nesta página.</li>
+    </ul></details>
+  </div>
+</section>
+</main>
+
+<footer>Dados puxados em 03/12/2026 · vendas de 04/11 a 02/12 · preparado por Matheus Luswarghi para Dr. Vitor Coutinho e Caitto</footer>
+</div>
+
+<nav class="nav" aria-label="Seções">
+  <a href="#resumo" class="on"><svg viewBox="0 0 24 24"><path d="M2 12h4l2.5-6 4 13 3-9 2 2h4.5"/></svg>Resumo</a>
+  <a href="#ondas"><svg viewBox="0 0 24 24"><path d="M2 15c3 0 3-6 6-6s3 6 6 6 3-6 6-6"/><path d="M2 20h20"/></svg>Ondas</a>
+  <a href="#canais"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Canais</a>
+  <a href="#whatsapp"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 0 1-11.6 7.1L4 20l1-4.2A8 8 0 1 1 20 12z"/></svg>WhatsApp</a>
+  <a href="#dinheiro"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="3"/><circle cx="12" cy="12" r="2.5"/></svg>Dinheiro</a>
+</nav>
+
+<script>
+{
+const brl=(v,d=0)=>v.toLocaleString('pt-BR',{minimumFractionDigits:d,maximumFractionDigits:d});
+const $=id=>document.getElementById(id);
+const BRUTO=169492.13;
+
+const parts=[
+ ['Resultado da Black',119484.91,'var(--teal)','res'],
+ ['Anúncio no Meta',21982.12,'var(--blue)'],
+ ['Taxas da Hotmart',13422.85,'#8A8A95'],
+ ['Imposto sobre faturamento (~6%)',10169.53,'var(--gray)'],
+ ['Imposto do Meta (13,83%)',3040.13,'var(--blue2)'],
+ ['API do WhatsApp',792.59,'var(--mag)'],
+ ['Ferramentas',600,'var(--mag2)']];
+$('stack').innerHTML=parts.map((p,i)=>`<span style="width:${(p[1]/BRUTO*100).toFixed(2)}%;background:${p[2]};animation-delay:${i*60}ms"></span>`).join('');
+$('leg').innerHTML=parts.map(p=>`<li class="${p[3]||''}"><span class="dot" style="background:${p[2]}"></span><span>${p[0]}</span><span class="v">R$ ${brl(p[1])}</span><span class="p">${(p[1]/BRUTO*100).toFixed(1).replace('.',',')}%</span></li>`).join('');
+
+const meta=[['Vendas na onda dos alunos','meta 24, 4% de ~600 alunos','25','+4%',1],['Vendas na Black geral','meta 34, 2% do grupo','42','+24%',1],['Conversão do grupo da geral','meta 2,0%','2,5%','+25%',1],['Verba de captação','aprovada R$ 15.000','R$ 13.630','−9%',1],['Custo por lead','meta R$ 8,00','R$ 7,78','−3%',1],['Leads da captação','conta 1.875','1.751','−7%',0]];
+$('metaL').innerHTML=meta.map(m=>`<div class="li"><span class="k">${m[0]}<small>${m[1]}</small></span><span class="v">${m[2]} <span class="chip ${m[4]?'ok':''}">${m[3]}</span></span></div>`).join('');
+
+const waves=[
+ {n:'Onda 1 · Alunos',d:'live de 04/11',v:25,b:'R$ 49.579',c:'ok',tag:'sem anúncio',rows:[['Público','653 alunos'],['Entraram no grupo','221'],['Pico da live','~80'],['Vendas na noite','9'],['Conversão sobre o público','3,8%'],['Ticket médio','R$ 1.983']]},
+ {n:'Onda 2 · Geral',d:'live de 11/11',v:42,b:'R$ 107.541',c:'',tag:'com anúncio',rows:[['Público','1.832 cadastrados'],['Entraram no grupo','1.679'],['Pico da live','~150'],['Vendas na noite','19'],['Conversão sobre o público','2,3%'],['Ticket médio','R$ 2.560']]},
+ {n:'ECG vitalício',d:'dia 30/11',v:9,b:'R$ 7.146',c:'ok',tag:'sem anúncio',rows:[['Público','1.401 leads, entregue'],['Entraram no grupo','sem grupo'],['Pico da live','sem live'],['Vendas na noite','sem live'],['Conversão sobre o público','0,6%'],['Ticket médio','R$ 794']]}];
+$('waves').innerHTML=waves.map(w=>`<div class="card wave"><div class="head"><div><h3>${w.n}</h3><span class="note">${w.d}</span></div><span class="chip ${w.c}">${w.tag}</span></div><p class="num">${w.v}<small>vendas · ${w.b}</small></p><div class="list mt8">${w.rows.map(r=>`<div class="li"><span class="k">${r[0]}</span><span class="v">${r[1]}</span></div>`).join('')}</div></div>`).join('');
+
+const quando=[['Alunos · noite da live, 04/11',9,17944.75,1],['Alunos · carrinho, 05 a 07/11',6,12206.00,0],['Alunos · depois do carrinho',10,19428.49,0],['Geral · noite da live, 11/11',19,50309.97,1],['Geral · 12 a 14/11',9,22898.64,0],['Geral · 15 a 29/11',12,29397.72,0],['Geral · 30/11 a 02/12',2,4934.30,0]];
+const qm=Math.max(...quando.map(q=>q[2]));
+$('quando').innerHTML=quando.map(q=>`<div class="li"><span class="k">${q[0]}</span><span class="v">${q[1]} · R$ ${brl(q[2])}</span><div class="bar"><i class="${q[3]?'t':''}" style="width:${(q[2]/qm*100).toFixed(1)}%"></i></div></div>`).join('');
+
+const f1=[['Alunos com telefone',653,'alcançados por disparo'],['Receberam ao menos um disparo',644,'99%'],['Leram ao menos um',330,'51%'],['Tocaram em botão ao menos uma vez',284,'44%'],['Entraram no grupo',221,'34% da base'],['No grupo na hora da live',210,'32% da base'],['Pico da live',80,'~38% do grupo','~80'],['Vendas na noite',9,'~11% do pico'],['Vendas até o fim do carrinho, 07/11',15,'2,3% da base'],['Vendas até 02/12',25,'3,8% da base']];
+$('funil1').innerHTML=f1.map((f,i)=>`<div class="li"><span class="k">${f[0]}<small>${f[2]}</small></span><span class="v">${f[3]||brl(f[1])}</span><div class="bar"><i class="${i>=7?'t':''}" style="width:${Math.max(f[1]/653*100,1.2).toFixed(1)}%"></i></div></div>`).join('');
+
+const o1=[['Live, link do chat e QR do slide',7,13955.75],['X1, privado e Pix direto',6,11594.70],['Página de vendas',5,9962.00],['Sem rastreio',3,6095.79],['Grupo de WhatsApp',2,3989.00],['Disparo da API',2,3982.00]];
+$('org1').innerHTML=o1.map(o=>`<div class="li"><span class="k">${o[0]}</span><span class="v">${o[1]} · R$ ${brl(o[2])}</span></div>`).join('');
+
+const can=[['Live','link do chat e QR do slide',18,43021.01],['X1','privado e Zé da Venda',17,31304.42],['Grupo de WhatsApp','',12,30246.50],['Disparo da API','custo R$ 793 · R$ 28,91 por real',18,22911.11,'t'],['Anúncio de venda','custo R$ 8.104 · R$ 2,26 por real',7,18284.10,'m'],['Página de vendas e bio','',7,15247.20],['Sem rastreio','',3,6095.79],['Bio do Instagram','página do ECG',3,2382.00]];
+const ct=can.reduce((s,c)=>s+c[3],0),cm=Math.max(...can.map(c=>c[3]));
+$('canaisL').innerHTML=can.map(c=>`<div class="li"><span class="k">${c[0]}${c[1]?`<small>${c[1]}</small>`:''}</span><span class="v">R$ ${brl(c[3])}<small>${c[2]} vendas · ${Math.round(c[3]/ct*100)}%</small></span><div class="bar"><i class="${c[4]||''}" style="width:${(c[3]/cm*100).toFixed(1)}%"></i></div></div>`).join('')+`<div class="li tot"><span class="k">Total</span><span class="v">R$ ${brl(ct)}<small>85 vendas</small></span></div>`;
+
+const camp=[['Captação · Grupo VIP','482 leads · R$ 7,55 por lead',3640.79],['Captação · Escala','920 leads · R$ 8,29 por lead',7628.95],['Captação · Teste de criativos','349 leads · R$ 6,76 por lead',2360.30],['Lembrete da live','87 cliques · R$ 2,85 por clique',247.77],['Venda · Black geral','7 vendas no link · R$ 1.157,76 por venda',8104.31]];
+$('camp').innerHTML=camp.map(c=>`<div class="li"><span class="k">${c[0]}<small>${c[1]}</small></span><span class="v">R$ ${brl(c[2],2)}</span></div>`).join('')+`<div class="li tot"><span class="k">Captação<small>1.751 leads · R$ 7,78 por lead</small></span><span class="v">R$ 13.630,04</span></div><div class="li tot"><span class="k">Total da Black<small>R$ 523,38 por venda da geral</small></span><span class="v">R$ 21.982,12</span></div>`;
+
+const cmp=[['CPM','R$ 31,71','R$ 36,63'],['CTR','2,91%','1,64%'],['Chegou à página','77%','81%'],['Conversão da página','18,2%','0,24%',1]];
+$('cmp').innerHTML='<div class="h"></div><div class="h r">Captação</div><div class="h r">Venda</div>'+cmp.map(c=>`<div>${c[0]}</div><div class="r ${c[3]?'hk':''}">${c[1]}</div><div class="r ${c[3]?'hi':''}">${c[2]}</div>`).join('');
+
+const api=[['20/10 a 08/11','convites e lembretes dos alunos, boas-vindas da geral','8.717',349.89,2,3982],['09 a 18/11','lembretes da live de 11/11 e oferta da geral','8.569',350.79,4,10583],['19 a 29/11','recado com vídeo aos alunos (upgrade)','588',23.43,6,3582],['30/11 a 02/12','dia do ECG vitalício e follow-up','1.719',68.48,6,4764]];
+$('api').innerHTML=api.map(a=>`<div class="li"><span class="k">${a[0]}<small>${a[1]} · ${a[2]} mensagens</small></span><span class="v">R$ ${brl(a[3],2)}<small>${a[4]} vendas · R$ ${brl(a[5])}</small></span></div>`).join('')+`<div class="li tot"><span class="k">Total<small>19.593 mensagens pagas</small></span><span class="v">R$ 792,59<small>18 vendas · R$ 22.911</small></span></div>`;
+
+const down=[['Dia do ECG · 30/11','ECG vitalício + ECG GO por 24h, para 1.641 leads; 6 pela API e 3 pela bio; API do dia R$ 68,48',9,'R$ 7.146 · R$ 794 cada'],['Upgrade dos alunos','aluno do ECG virou vitalício pelo recado com vídeo de 19/11; API R$ 23,43',6,'R$ 3.582 · R$ 597 cada'],['ECG 1 ano no privado','quem queria só eletro, com 10% de desconto no X1',3,'R$ 1.644 com cupom']];
+$('down').innerHTML=down.map(d=>`<div class="li"><span class="k">${d[0]}<small>${d[1]}</small></span><span class="v">${d[2]} vendas<small>${d[3]}</small></span></div>`).join('');
+
+const rb=[['11/11','Pix à vista · QR do slide, na live','R$ 2.597,00','reembolsado em 16/11'],['12/11','cartão 12x com cupom · privado','R$ 2.419,38','reembolsado em 29/11'],['15/11','cartão 12x com cupom · privado','R$ 2.419,38','reembolsado em 26/11'],['26/11','cartão 12x com cupom · anúncio de venda','R$ 2.419,38','pedido aberto']];
+$('reemb').innerHTML=rb.map(r=>`<div class="li"><span class="k">Compra de ${r[0]}<small>${r[1]}</small></span><span class="v">${r[2]}<small>${r[3]}</small></span></div>`).join('');
+
+const inv=[['Tráfego no Meta','Instituto VC 01 e 02',21982.12],['Imposto do Meta','13,83%, medido na fatura',3040.13],['API do WhatsApp','19.593 mensagens, com imposto',792.59],['Ferramentas','Claude e Vercel, novembro',600]];
+const it=inv.reduce((s,i)=>s+i[2],0);
+$('inv').innerHTML=inv.map(i=>`<div class="li"><span class="k">${i[0]}<small>${i[1]}</small></span><span class="v">R$ ${brl(i[2],2)}</span><div class="bar"><i style="width:${Math.max(i[2]/it*100,1).toFixed(1)}%"></i></div></div>`).join('')+`<div class="li tot"><span class="k">Investimento</span><span class="v">R$ ${brl(it,2)}</span></div><div class="li"><span class="k">Taxas da Hotmart<small>7,9% + R$ 1,59 por venda; custo da venda, fora do investimento</small></span><span class="v">R$ 13.422,85</span></div>`;
+
+const wf=[['Faturamento bruto',169492.13,'tot'],['Taxas da Hotmart',-13422.85],['Líquido da plataforma',156069.28,'sub'],['Anúncio no Meta',-21982.12],['Líquido da Black',134087.16,'sub'],['Imposto do Meta (13,83%)',-3040.13],['API do WhatsApp, com imposto',-792.59],['Ferramentas',-600],['Imposto sobre faturamento (~6%, estimado)',-10169.53],['Resultado da Black',119484.91,'res']];
+let run=0;
+$('wf').innerHTML=wf.map(w=>{const v=w[1];let l,wd,col;
+ if(v>0){l=0;wd=v/BRUTO*100;run=v;col=w[2]==='res'?'var(--teal)':w[2]==='sub'?'#6E6E7A':'var(--ink2)'}
+ else{wd=-v/BRUTO*100;run+=v;l=run/BRUTO*100;col=w[2]==='m'?'var(--vio)':'var(--mag)'}
+ const pos=v>0;const lab=w[2]==='tot'?w[0]:(pos?'= ':'− ')+w[0];const val=(pos?'':'− ')+'R$ '+brl(Math.abs(v),2);
+ return `<div class="li ${pos?'tot':''}"${w[2]==='res'?' style="color:var(--teal)"':''}><span class="k">${lab}</span><span class="v">${val}</span><div class="wtrack"><i style="left:${l.toFixed(2)}%;width:${Math.max(wd,.5).toFixed(2)}%;background:${col}"></i></div></div>`}).join('');
+
+
+const links=[...document.querySelectorAll('.nav a')];
+const idx={resumo:0,meta:0,ondas:1,alunos:1,canais:2,anuncio:2,whatsapp:3,reembolsos:3,dinheiro:4,proximos:4};
+const navObs=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){const k=idx[e.target.id];links.forEach((a,i)=>a.classList.toggle('on',i===k))}})},{rootMargin:'-45% 0px -50% 0px'});
+document.querySelectorAll('main section').forEach(s=>navObs.observe(s));
+}
+</script>
+</body>
+</html>

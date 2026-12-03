@@ -162,6 +162,25 @@ dialog.pl::backdrop{background:rgba(5,5,8,.86);-webkit-backdrop-filter:blur(14px
 .pli strong{display:block;font-weight:500}
 .pli small{display:block;color:var(--mute);font-size:.82rem;margin-top:2px}
 .plx{flex:none;width:44px;height:44px;border-radius:50%;border:1px solid var(--edge);background:rgba(255,255,255,.08);color:var(--ink);font-size:1.4rem;line-height:1;cursor:pointer}
+.ccl{display:grid;gap:10px;margin-top:12px}
+.cc{border-radius:16px;padding:14px;background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.08)}
+.cc.tot{border-color:rgba(76,201,182,.35);background:rgba(76,201,182,.06)}
+.cch{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.cch strong{display:block;font-weight:500;font-size:1rem}
+.cch small{display:block;color:var(--mute);font-size:.78rem;margin-top:1px}
+.cch .g{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.cch .g b{display:block;font-weight:400;font-size:1rem}
+.ccres{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin:10px 0 2px;padding:9px 11px;border-radius:11px;background:rgba(255,255,255,.05);font-variant-numeric:tabular-nums}
+.ccres b{font-weight:500}
+.ccres span{color:var(--ink2);font-size:.86rem;white-space:nowrap}
+.ccg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 8px;margin-top:10px}
+.ccg div{display:flex;flex-direction:column;gap:1px;min-width:0}
+.ccg span{font-family:var(--mono);font-size:.6rem;letter-spacing:.05em;text-transform:uppercase;color:var(--mute)}
+.ccg b{font-weight:400;font-size:.92rem;font-variant-numeric:tabular-nums;white-space:nowrap}
+.ccg b.k{color:var(--teal)}.ccg b.x{color:var(--mag)}
+.ccsep{font-family:var(--mono);font-size:.66rem;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin:6px 0 -2px}
+@media (max-width:859px){.tw,.hint{display:none}}
+@media (min-width:860px){.ccl{display:none}}
 </style>
 </head>
 <body>
@@ -253,6 +272,7 @@ dialog.pl::backdrop{background:rgba(5,5,8,.86);-webkit-backdrop-filter:blur(14px
   <div class="card mt">
     <div class="rowc"><h3>Campanha por campanha</h3><span class="chip">29/10 a 02/12</span></div>
     <div class="tw"><table class="tb" id="ttab"></table></div>
+    <div class="ccl" id="tcards"></div>
     <p class="hint">arraste a tabela para o lado →</p>
     <p class="note mt8">Alcance não se soma entre campanhas: a mesma pessoa pode ter visto mais de uma. Na venda, o pixel do Meta contou 24 compras; pelo link de cada venda, 7. O pixel também credita quem viu o anúncio e comprou depois pela live, pelo grupo ou pelo privado.</p>
   </div>
@@ -431,6 +451,9 @@ const trows=[
 const n0=v=>v.toLocaleString('pt-BR'),pc=(v,d=1)=>v.toLocaleString('pt-BR',{minimumFractionDigits:d,maximumFractionDigits:d})+'%';
 $('ttab').innerHTML='<thead><tr>'+tcols.map(c=>`<th>${c}</th>`).join('')+'</tr></thead><tbody>'+trows.map(r=>{const[nm,sub,g,im,al,fq,cl,lp,res,cu,cls,cv]=r;
  return `<tr class="${cls}"><td>${nm}<small>${sub}</small></td><td>R$ ${brl(g,2)}</td><td>${n0(im)}</td><td>${al?n0(al):'—'}</td><td>${fq?brl(fq,2):'—'}</td><td>R$ ${brl(g/im*1000,2)}</td><td>${pc(cl/im*100,2)}</td><td>R$ ${brl(g/cl,2)}</td><td>${n0(cl)}</td><td>${pc(lp/cl*100,0)}</td><td class="${cv!==null&&cv<1?'x':cv>20?'k':''}">${cv===null?'—':pc(cv,cv<1?2:1)}</td><td>${res}</td><td>R$ ${brl(cu,2)}</td></tr>`}).join('')+'</tbody>';
+$('tcards').innerHTML=trows.map(r=>{const[nm,sub,g,im,al,fq,cl,lp,res,cu,cls,cv]=r;
+ const cel=[['Impressões',n0(im)],['Alcance',al?n0(al):'—'],['Frequência',fq?brl(fq,2):'—'],['CPM','R$ '+brl(g/im*1000,2)],['CTR',pc(cl/im*100,2)],['CPC','R$ '+brl(g/cl,2)],['Cliques',n0(cl)],['Chegou',pc(lp/cl*100,0)],['Conv. página',cv===null?'—':pc(cv,cv<1?2:1),cv!==null&&cv<1?'x':cv>20?'k':'']];
+ return `${cls==='sep'?'<p class="ccsep">Fora da captação</p>':''}<div class="cc ${cls==='tot'?'tot':''}"><div class="cch"><div><strong>${nm}</strong><small>${sub}</small></div><div class="g"><small>gasto</small><b>R$ ${brl(g,2)}</b></div></div><div class="ccres"><b>${res}</b><span>R$ ${brl(cu,2)} cada</span></div><div class="ccg">${cel.map(c=>`<div><span>${c[0]}</span><b class="${c[2]||''}">${c[1]}</b></div>`).join('')}</div></div>`}).join('');
 const tdia=[["29/10", "qui", 278.27, 32, 72.45], ["30/10", "sex", 272.44, 22, 42.43], ["31/10", "sáb", 768.47, 141, 29.19], ["01/11", "dom", 854.9, 107, 23.34], ["02/11", "seg", 750.59, 108, 23.25], ["03/11", "ter", 832.05, 128, 23.72], ["04/11", "qua", 942.5, 126, 27.54], ["05/11", "qui", 904.39, 115, 27.96], ["06/11", "sex", 931.27, 150, 31.21], ["07/11", "sáb", 1514.64, 191, 34.6], ["08/11", "dom", 1903.17, 210, 32.17], ["09/11", "seg", 1464.87, 170, 37.89], ["10/11", "ter", 1374.59, 155, 40.88], ["11/11", "qua", 837.89, 95, 47.33]];
 const tdm=Math.max(...tdia.map(d=>d[2]));
 $('tdia').innerHTML=tdia.map(d=>`<div class="li"><span class="k">${d[0]} <small style="display:inline;margin-left:4px">${d[1]}</small><small>R$ ${brl(d[2])} · CPM R$ ${brl(d[4],2)}</small></span><span class="v">${d[3]} leads<small>R$ ${brl(d[2]/d[3],2)} por lead</small></span><div class="bar"><i style="width:${(d[2]/tdm*100).toFixed(1)}%"></i></div></div>`).join('');

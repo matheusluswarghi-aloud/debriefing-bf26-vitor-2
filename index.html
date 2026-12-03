@@ -111,7 +111,7 @@ details[open] summary::after{content:"−"}
 .fontes{margin:6px 0 0;padding-left:18px;color:var(--ink2);font-size:.92rem}
 .fontes li{margin-bottom:8px}
 footer{color:var(--mute2);font-size:.8rem;margin-top:36px}
-.nav{position:fixed;left:50%;transform:translateX(-50%);bottom:max(14px,env(safe-area-inset-bottom));z-index:5;width:min(460px,calc(100% - 28px));display:grid;grid-template-columns:repeat(5,1fr);padding:6px;border-radius:999px;background:rgba(18,18,22,.86);border:1px solid var(--edge);box-shadow:inset 0 1px 0 var(--hi),0 20px 40px -18px rgba(0,0,0,.9);backdrop-filter:blur(22px) saturate(170%);-webkit-backdrop-filter:blur(22px) saturate(170%)}
+.nav{position:fixed;left:50%;transform:translateX(-50%);bottom:max(14px,env(safe-area-inset-bottom));z-index:5;width:min(520px,calc(100% - 20px));display:grid;grid-template-columns:repeat(6,1fr);padding:6px;border-radius:999px;background:rgba(18,18,22,.86);border:1px solid var(--edge);box-shadow:inset 0 1px 0 var(--hi),0 20px 40px -18px rgba(0,0,0,.9);backdrop-filter:blur(22px) saturate(170%);-webkit-backdrop-filter:blur(22px) saturate(170%)}
 .nav a{display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 2px 7px;border-radius:999px;color:var(--mute);text-decoration:none;font-size:.66rem;min-height:44px;transition:color .2s,background .25s}
 .nav a svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 .nav a.on{color:var(--ink);background:rgba(255,255,255,.14);box-shadow:inset 0 1px 0 var(--hi)}
@@ -128,6 +128,20 @@ footer{color:var(--mute2);font-size:.8rem;margin-top:36px}
 }
 @media (max-width:859px){.heroG>.stats{margin-top:12px}}
 @media (max-width:380px){.stat .n{font-size:1.8rem}.leg li{font-size:.86rem}}
+.tstats{grid-template-columns:repeat(2,minmax(0,1fr))}
+.tstats .stat .n{font-size:1.9rem}
+.tw{overflow-x:auto;margin:10px -18px 0;padding:0 18px 4px;-webkit-overflow-scrolling:touch}
+table.tb{border-collapse:separate;border-spacing:0;width:100%;min-width:900px;font-variant-numeric:tabular-nums;font-size:.86rem}
+.tb th{font-family:var(--mono);font-size:.66rem;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);font-weight:400;text-align:right;padding:0 10px 8px;white-space:nowrap}
+.tb td{padding:10px;text-align:right;white-space:nowrap;border-top:1px solid rgba(255,255,255,.07)}
+.tb th:first-child,.tb td:first-child{text-align:left;position:sticky;left:0;background:rgba(26,24,32,.9);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);padding-left:0;padding-right:14px;z-index:1;box-shadow:10px 0 12px -12px rgba(0,0,0,.9)}
+.tb td:first-child small{display:block;color:var(--mute);font-size:.76rem}
+.tb tr.tot td{border-top:1px solid var(--edge);font-weight:500}
+.tb tr.sep td{border-top:1px dashed rgba(255,255,255,.14)}
+.tb .k{color:var(--teal)}
+.tb .x{color:var(--mag)}
+.hint{font-family:var(--mono);font-size:.68rem;color:var(--mute2);margin-top:6px}
+@media (min-width:860px){.tstats{grid-template-columns:repeat(4,minmax(0,1fr))}.hint{display:none}.tw{margin:10px 0 0;padding:0;overflow:visible}table.tb{min-width:0;font-size:.8rem}.tb th,.tb td{padding-left:5px;padding-right:5px}.tb th:first-child,.tb td:first-child{position:static;background:none;box-shadow:none;white-space:normal}}
 </style>
 </head>
 <body>
@@ -213,6 +227,22 @@ footer{color:var(--mute2);font-size:.8rem;margin-top:36px}
   </div>
 </section>
 
+<section id="trafego">
+  <div class="sh"><p class="eb">Tráfego · Meta Ads</p><h2>Na captação, R$ 13,6 mil viraram 430 mil impressões, 12,5 mil cliques e 1.751 leads</h2><p class="d">Três campanhas de lead, de 29/10 a 11/11, nas contas Instituto VC 01 e 02. CTR e CPC contam só o clique no link, não qualquer toque no anúncio.</p></div>
+  <div class="stats tstats" id="tkpi"></div>
+  <div class="card mt">
+    <div class="rowc"><h3>Campanha por campanha</h3><span class="chip">29/10 a 02/12</span></div>
+    <div class="tw"><table class="tb" id="ttab"></table></div>
+    <p class="hint">arraste a tabela para o lado →</p>
+    <p class="note mt8">Alcance não se soma entre campanhas: a mesma pessoa pode ter visto mais de uma. Na venda, o pixel do Meta contou 24 compras; pelo link de cada venda, 7. O pixel também credita quem viu o anúncio e comprou depois pela live, pelo grupo ou pelo privado.</p>
+  </div>
+  <div class="two mt">
+    <div class="card"><h3>A captação dia a dia</h3><p class="note">Até 06/11, cerca de R$ 730 por dia e lead a R$ 7,03. De 07 a 11/11 a verba quase dobrou (R$ 1.420 por dia) e o lead subiu para R$ 8,64; o CPM foi de R$ 23 para R$ 47 no dia da live (11/11).</p><div class="list mt8" id="tdia"></div></div>
+    <div class="card"><h3>Os criativos que trouxeram os leads</h3><p class="note">O ad 113 levou 38% da verba da captação e 658 leads. A passagem de plantão (ad 118) converteu 31% na página, a maior taxa entre os que gastaram mais de R$ 500.</p><div class="list mt8" id="tcri"></div>
+      <p class="note mt8">O tweet do BAV total (ad 125) teve o clique mais barato, R$ 0,25 com CTR de 5,4%, mas só 4,9% de quem chegou à página virou lead: clique de curiosidade, não de interesse.</p></div>
+  </div>
+</section>
+
 <section id="whatsapp">
   <div class="sh"><p class="eb">WhatsApp, X1 e downsell</p><h2>A API custou R$ 793 e trouxe 18 vendas pelo próprio link</h2><p class="d">R$ 28,91 de venda por real. O custo é o relatório de cobrança da Meta, com os 13,83% de imposto que ela soma na fatura; bate com os R$ 805,29 cobrados no cartão desde setembro.</p></div>
   <div class="card"><div class="list" id="api"></div></div>
@@ -282,7 +312,7 @@ footer{color:var(--mute2);font-size:.8rem;margin-top:36px}
       <li>Leads, grupos, Zé da Venda e acesso extra: tabelas da Black e do CRM no Supabase.</li>
       <li>Imposto sobre faturamento: 6%, dito pelo Vitor em 26/09 (estimado). Ferramentas: mensalidade de R$ 600 de Claude e Vercel, fechada em 02/11.</li>
       <li>Nenhum nome, e-mail ou telefone de comprador aparece nesta página.</li>
-    </ul></details>
+    <li>Tráfego: Meta Ads por campanha, anúncio e dia, de 29/10 a 02/12, puxado em 03/12. CTR e CPC no clique do link. O ranking de criativos cobre R$ 13.544,75 dos R$ 13.630,04 da captação; o resto são anúncios de gasto mínimo.</li></ul></details>
   </div>
 </section>
 </main>
@@ -294,6 +324,7 @@ footer{color:var(--mute2);font-size:.8rem;margin-top:36px}
   <a href="#resumo" class="on"><svg viewBox="0 0 24 24"><path d="M2 12h4l2.5-6 4 13 3-9 2 2h4.5"/></svg>Resumo</a>
   <a href="#ondas"><svg viewBox="0 0 24 24"><path d="M2 15c3 0 3-6 6-6s3 6 6 6 3-6 6-6"/><path d="M2 20h20"/></svg>Ondas</a>
   <a href="#canais"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Canais</a>
+  <a href="#trafego"><svg viewBox="0 0 24 24"><path d="M3 19 9 13l4 4 8-9"/><path d="M15 8h6v6"/></svg>Tráfego</a>
   <a href="#whatsapp"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 0 1-11.6 7.1L4 20l1-4.2A8 8 0 1 1 20 12z"/></svg>WhatsApp</a>
   <a href="#dinheiro"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="3"/><circle cx="12" cy="12" r="2.5"/></svg>Dinheiro</a>
 </nav>
@@ -366,8 +397,28 @@ $('wf').innerHTML=wf.map(w=>{const v=w[1];let l,wd,col;
  return `<div class="li ${pos?'tot':''}"${w[2]==='res'?' style="color:var(--teal)"':''}><span class="k">${lab}</span><span class="v">${val}</span><div class="wtrack"><i style="left:${l.toFixed(2)}%;width:${Math.max(wd,.5).toFixed(2)}%;background:${col}"></i></div></div>`}).join('');
 
 
+const tkpi=[['Impressões','429,9 mil'],['CPM','R$ 31,70'],['CTR no link','2,91%'],['CPC no link','R$ 1,09'],['Cliques no link','12.495'],['Chegou à página','77%'],['Conversão da página','18,2%'],['Custo por lead','R$ 7,78',1]];
+$('tkpi').innerHTML=tkpi.map(k=>`<div class="card stat"><span class="l">${k[0]}</span><span class="n${k[2]?' t':''}">${k[1].replace('R$ ','R$ ')}</span></div>`).join('');
+const tcols=['Campanha','Gasto','Impressões','Alcance','Freq.','CPM','CTR','CPC','Cliques','Chegou','Conv. página','Resultado','Custo'];
+const trows=[
+ ['Grupo VIP','captação · conta 01',3640.79,112183,41035,2.73,2366,1911,'482 leads',7.55,'',25.2],
+ ['Grupo VIP · Escala','captação · conta 02',7628.95,243427,122424,1.99,7309,5577,'920 leads',8.29,'',16.5],
+ ['Grupo VIP · Teste de criativos','captação · conta 02',2360.30,74292,31683,2.34,2820,2119,'349 leads',6.76,'',16.5],
+ ['Captação','três campanhas',13630.04,429902,null,null,12495,9607,'1.751 leads',7.78,'tot',18.2],
+ ['Lembrete da live','remarketing · 11/11',247.77,6011,1191,5.05,87,51,'87 cliques',2.85,'sep',null],
+ ['Venda · Black geral','compra · conta 02',8104.31,221357,46043,4.81,3631,2945,'7 vendas',1157.76,'',0.24]];
+const n0=v=>v.toLocaleString('pt-BR'),pc=(v,d=1)=>v.toLocaleString('pt-BR',{minimumFractionDigits:d,maximumFractionDigits:d})+'%';
+$('ttab').innerHTML='<thead><tr>'+tcols.map(c=>`<th>${c}</th>`).join('')+'</tr></thead><tbody>'+trows.map(r=>{const[nm,sub,g,im,al,fq,cl,lp,res,cu,cls,cv]=r;
+ return `<tr class="${cls}"><td>${nm}<small>${sub}</small></td><td>R$ ${brl(g,2)}</td><td>${n0(im)}</td><td>${al?n0(al):'—'}</td><td>${fq?brl(fq,2):'—'}</td><td>R$ ${brl(g/im*1000,2)}</td><td>${pc(cl/im*100,2)}</td><td>R$ ${brl(g/cl,2)}</td><td>${n0(cl)}</td><td>${pc(lp/cl*100,0)}</td><td class="${cv!==null&&cv<1?'x':cv>20?'k':''}">${cv===null?'—':pc(cv,cv<1?2:1)}</td><td>${res}</td><td>R$ ${brl(cu,2)}</td></tr>`}).join('')+'</tbody>';
+const tdia=[["29/10", "qui", 278.27, 32, 72.45], ["30/10", "sex", 272.44, 22, 42.43], ["31/10", "sáb", 768.47, 141, 29.19], ["01/11", "dom", 854.9, 107, 23.34], ["02/11", "seg", 750.59, 108, 23.25], ["03/11", "ter", 832.05, 128, 23.72], ["04/11", "qua", 942.5, 126, 27.54], ["05/11", "qui", 904.39, 115, 27.96], ["06/11", "sex", 931.27, 150, 31.21], ["07/11", "sáb", 1514.64, 191, 34.6], ["08/11", "dom", 1903.17, 210, 32.17], ["09/11", "seg", 1464.87, 170, 37.89], ["10/11", "ter", 1374.59, 155, 40.88], ["11/11", "qua", 837.89, 95, 47.33]];
+const tdm=Math.max(...tdia.map(d=>d[2]));
+$('tdia').innerHTML=tdia.map(d=>`<div class="li"><span class="k">${d[0]} <small style="display:inline;margin-left:4px">${d[1]}</small><small>R$ ${brl(d[2])} · CPM R$ ${brl(d[4],2)}</small></span><span class="v">${d[3]} leads<small>R$ ${brl(d[2]/d[3],2)} por lead</small></span><div class="bar"><i style="width:${(d[2]/tdm*100).toFixed(1)}%"></i></div></div>`).join('');
+const tcri=[["ad 113 · pressão 200 por 110", 5242.75, 187645, 4674, 3450, 658], ["ad 121 · clopidogrel no idoso", 1716.71, 42357, 1560, 1223, 234], ["ad 120 · PA elevada e AVC", 1772.88, 37976, 1395, 1029, 205], ["ad 118 · a passagem de plantão", 938.71, 25450, 532, 420, 130], ["ad 123 · cardioversão", 543.85, 16141, 548, 458, 84], ["ad 122 · noradrenalina", 595.6, 16262, 416, 336, 78], ["ad 114 · a receita do plantão", 469.76, 14032, 257, 231, 66], ["ad 115 · esse eletro chegou na sua mão", 403.04, 13977, 265, 228, 54], ["ad 119 · amiodarona", 475.07, 14807, 396, 302, 53], ["ad 125 · tweet BAV total", 330.48, 23981, 1302, 1066, 52]];
+const tcm=Math.max(...tcri.map(c=>c[5]));
+$('tcri').innerHTML=tcri.map(c=>{const[nm,g,im,cl,lp,ld]=c;return `<div class="li"><span class="k">${nm}<small>R$ ${brl(g)} · CTR ${pc(cl/im*100,2)} · CPC R$ ${brl(g/cl,2)} · página ${pc(ld/lp*100,1)}</small></span><span class="v">${ld} leads<small>R$ ${brl(g/ld,2)} por lead</small></span><div class="bar"><i class="t" style="width:${(ld/tcm*100).toFixed(1)}%"></i></div></div>`}).join('');
+
 const links=[...document.querySelectorAll('.nav a')];
-const idx={resumo:0,meta:0,ondas:1,alunos:1,canais:2,anuncio:2,whatsapp:3,reembolsos:3,dinheiro:4,proximos:4};
+const idx={resumo:0,meta:0,ondas:1,alunos:1,canais:2,anuncio:3,trafego:3,whatsapp:4,reembolsos:4,dinheiro:5,proximos:5};
 const navObs=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){const k=idx[e.target.id];links.forEach((a,i)=>a.classList.toggle('on',i===k))}})},{rootMargin:'-45% 0px -50% 0px'});
 document.querySelectorAll('main section').forEach(s=>navObs.observe(s));
 }

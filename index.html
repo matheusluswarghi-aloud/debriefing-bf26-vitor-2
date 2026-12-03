@@ -181,6 +181,8 @@ dialog.pl::backdrop{background:rgba(5,5,8,.86);-webkit-backdrop-filter:blur(14px
 .ccsep{font-family:var(--mono);font-size:.66rem;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin:6px 0 -2px}
 @media (max-width:859px){.tw,.hint{display:none}}
 @media (min-width:860px){.ccl{display:none}}
+.plm.car{aspect-ratio:auto;height:min(78vh,900px);width:min(440px,calc(100vw - 32px));overflow-y:auto;display:flex;flex-direction:column;gap:6px;background:#000}
+.plm.car img{height:auto;flex:none}
 </style>
 </head>
 <body>
@@ -281,6 +283,12 @@ dialog.pl::backdrop{background:rgba(5,5,8,.86);-webkit-backdrop-filter:blur(14px
     <div class="card"><h3>Os criativos que trouxeram os leads</h3><p class="note">O ad 113 levou 38% da verba da captação e 658 leads. A passagem de plantão (ad 118) converteu 31% na página, a maior taxa entre os que gastaram mais de R$ 500. Toque na miniatura para assistir.</p><div class="list mt8" id="tcri"></div>
       <p class="note mt8">O tweet do BAV total (ad 125) teve o clique mais barato, R$ 0,25 com CTR de 5,4%, mas só 4,9% de quem chegou à página virou lead: clique de curiosidade, não de interesse.</p></div>
   </div>
+  <div class="card mt">
+    <div class="rowc"><h3>Quais criativos viraram venda</h3><span class="chip ok">lead × compra</span></div>
+    <p class="note">27 vendas (24 das 42 da Black geral e 3 do downsell do ECG) foram de quem entrou pelo anúncio de captação. A venda conta para o anúncio pelo qual a pessoa se cadastrou primeiro, mesmo que tenha comprado na live, no grupo ou no privado. Sobra é o líquido da Hotmart menos o gasto do anúncio com o imposto do Meta. A Black dos alunos fica de fora: esse público já era aluno.</p>
+    <div class="list mt8" id="tven"></div>
+    <p class="note mt8">A receita do plantão (ad 114) gastou R$ 470 e trouxe 5 vendas, as mesmas do ad 113, que levou 11 vezes mais verba. O PA elevada e AVC (ad 120) trouxe 205 leads com R$ 1.773 e nenhuma venda; o tweet do BAV e o noradrenalina (ad 122) também não venderam. Com 1 a 5 vendas por criativo, uma venda a mais muda a ordem: é direção, não veredito.</p>
+  </div>
 </section>
 
 <section id="whatsapp">
@@ -352,7 +360,7 @@ dialog.pl::backdrop{background:rgba(5,5,8,.86);-webkit-backdrop-filter:blur(14px
       <li>Leads, grupos, Zé da Venda e acesso extra: tabelas da Black e do CRM no Supabase.</li>
       <li>Imposto sobre faturamento: 6%, dito pelo Vitor em 26/09 (estimado). Ferramentas: mensalidade de R$ 600 de Claude e Vercel, fechada em 02/11.</li>
       <li>Nenhum nome, e-mail ou telefone de comprador aparece nesta página.</li>
-    <li>Tráfego: Meta Ads por campanha, anúncio e dia, de 29/10 a 02/12, puxado em 03/12. CTR e CPC no clique do link. O ranking de criativos cobre R$ 13.544,75 dos R$ 13.630,04 da captação; o resto são anúncios de gasto mínimo.</li></ul></details>
+    <li>Tráfego: Meta Ads por campanha, anúncio e dia, de 29/10 a 02/12, puxado em 03/12. CTR e CPC no clique do link. O ranking de criativos cobre R$ 13.544,75 dos R$ 13.630,04 da captação; o resto são anúncios de gasto mínimo.</li><li>Criativo × venda: cada compra da Black geral e do downsell (sem reembolso) ligada ao primeiro cadastro da pessoa pelo e-mail e, sem ele, pelo telefone; o anúncio sai do utm_content do cadastro. 20 compras bateram pelo e-mail e 7 pelo telefone.</li></ul></details>
   </div>
 </section>
 </main>
@@ -461,10 +469,15 @@ const tcri=[["ad 113 · pressão 200 por 110", 5242.75, 187645, 4674, 3450, 658]
 const tcm=Math.max(...tcri.map(c=>c[5]));
 $('tcri').innerHTML=tcri.map(c=>{const[nm,g,im,cl,lp,ld]=c;const cod='ad'+nm.match(/ad (\d+)/)[1],ehImg=cod==='ad125';return `<div class="li cri"><button class="thumb${ehImg?' img':''}" data-c="${cod}" data-t="${nm}" data-s="${ld} leads · R$ ${brl(g/ld,2)} por lead · CTR ${pc(cl/im*100,2)}" aria-label="${ehImg?'Ver':'Assistir'} ${nm}"><img src="criativos/${cod}.jpg" alt="" loading="lazy"><i></i></button><span class="k">${nm}<small>R$ ${brl(g)} · CTR ${pc(cl/im*100,2)} · CPC R$ ${brl(g/cl,2)} · página ${pc(ld/lp*100,1)}</small></span><span class="v">${ld} leads<small>R$ ${brl(g/ld,2)} por lead</small></span><div class="bar"><i class="t" style="width:${(ld/tcm*100).toFixed(1)}%"></i></div></div>`}).join('');
 
+const tven=[["ad114", "a receita do plantão", 5, 12242.15, 469.76, 66], ["ad123", "cardioversão", 3, 5631.11, 543.85, 84], ["ad115", "esse eletro chegou na sua mão", 3, 5372.66, 403.04, 54], ["ad113", "pressão 200 por 110", 5, 10542.65, 5242.75, 658], ["ad111", "direto ao ponto", 2, 4541.31, 339.72, 47], ["ad121", "clopidogrel no idoso", 2, 4925.95, 1716.71, 234], ["ad128", "carrossel taquicardia no plantão", 1, 2667.24, 158.61, 23], ["ad112", "medo de ligar noradrenalina", 1, 2474.24, 110.82, 17], ["ad116", "vai ter Black do ECG Descomplicado", 1, 2424.49, 181.51, 16], ["ad119", "amiodarona", 2, 2659.23, 475.07, 53], ["ad117", "FC 38 e a atropina não resolveu", 1, 2151.06, 86.7, 13], ["ad118", "a passagem de plantão", 1, 2474.24, 938.71, 130], ["ad125", "tweet BAV total", 0, 0, 330.48, 52], ["ad122", "noradrenalina", 0, 0, 595.6, 78], ["ad120", "PA elevada e AVC", 0, 0, 1772.88, 205]];
+const tvs=v=>v[3]-v[4]*1.1383, tvm=Math.max(...tven.map(v=>Math.abs(tvs(v))));
+$('tven').innerHTML=tven.map(v=>{const[cod,nm,n,lq,g,ld]=v,s=tvs(v),tp=cod==='ad125'?'img':cod==='ad128'?'car':'';
+ return `<div class="li cri"><button class="thumb${tp?' img':''}" data-c="${cod}"${tp==='car'?' data-k="9"':''} data-t="${cod.replace('ad','ad ')} · ${nm}" data-s="${n} ${n===1?'venda':'vendas'} · sobra de ${s<0?'−':'+'}R$ ${brl(Math.abs(s))}" aria-label="Ver ${nm}"><img src="criativos/${cod}.jpg" alt="" loading="lazy"><i></i></button><span class="k">${cod.replace('ad','ad ')} · ${nm}<small>R$ ${brl(g)} no anúncio · ${ld} leads · ${n?`${n} ${n===1?'venda':'vendas'}, ${pc(n/ld*100,1)} dos leads`:'nenhuma venda'}</small></span><span class="v" style="color:var(${s<0?'--mag':'--teal'})">${s<0?'−':'+'}R$ ${brl(Math.abs(s))}<small>${n?'R$ '+brl(lq)+' líquido':'sem venda'}</small></span><div class="bar"><i class="${s<0?'m':'t'}" style="width:${(Math.abs(s)/tvm*100).toFixed(1)}%"></i></div></div>`}).join('')+`<div class="li tot"><span class="k">Captação paga inteira<small>27 vendas · R$ 58.106 líquido · R$ 13.630 de anúncio</small></span><span class="v" style="color:var(--teal)">+R$ ${brl(58106.33-13630.04*1.1383)}<small>3,7 vezes o gasto com imposto</small></span></div>`;
+
 const pl=$('pl'),plm=$('plm');
-document.addEventListener('click',e=>{const b=e.target.closest('.thumb');if(!b)return;const c=b.dataset.c,img=b.classList.contains('img');
- plm.className='plm'+(img?' img':'');
- plm.innerHTML=img?`<img src="criativos/${c}.jpg" alt="${b.dataset.t}">`:`<video src="criativos/${c}.mp4" poster="criativos/${c}.jpg" controls playsinline preload="metadata"></video>`;
+document.addEventListener('click',e=>{const b=e.target.closest('.thumb');if(!b)return;const c=b.dataset.c,img=b.classList.contains('img'),k=+b.dataset.k||0;
+ plm.className='plm'+(img?' img':'')+(k?' car':'');
+ plm.innerHTML=k?Array.from({length:k},(_,i)=>`<img src="criativos/${c}-${i+1}.jpg" alt="">`).join(''):img?`<img src="criativos/${c}.jpg" alt="${b.dataset.t}">`:`<video src="criativos/${c}.mp4" poster="criativos/${c}.jpg" controls playsinline preload="metadata"></video>`;
  $('plt').textContent=b.dataset.t;$('pls').textContent=b.dataset.s;pl.showModal();const v=plm.querySelector('video');if(v)v.play().catch(()=>{})});
 const fechar=()=>{const v=plm.querySelector('video');if(v){v.pause();v.removeAttribute('src');v.load()}plm.innerHTML='';pl.close()};
 $('plx').onclick=fechar;pl.addEventListener('click',e=>{if(e.target===pl||e.target.classList.contains('plw'))fechar()});pl.addEventListener('cancel',e=>{e.preventDefault();fechar()});

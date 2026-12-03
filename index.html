@@ -142,6 +142,26 @@ table.tb{border-collapse:separate;border-spacing:0;width:100%;min-width:900px;fo
 .tb .x{color:var(--mag)}
 .hint{font-family:var(--mono);font-size:.68rem;color:var(--mute2);margin-top:6px}
 @media (min-width:860px){.tstats{grid-template-columns:repeat(4,minmax(0,1fr))}.hint{display:none}.tw{margin:10px 0 0;padding:0;overflow:visible}table.tb{min-width:0;font-size:.8rem}.tb th,.tb td{padding-left:5px;padding-right:5px}.tb th:first-child,.tb td:first-child{position:static;background:none;box-shadow:none;white-space:normal}}
+.li.cri{grid-template-columns:52px minmax(0,1fr) auto;column-gap:12px}
+.li.cri .bar{grid-column:2/-1}
+.thumb{grid-row:1/3;align-self:center;position:relative;width:52px;height:92px;border-radius:10px;overflow:hidden;border:1px solid var(--edge);padding:0;background:#000;cursor:pointer}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block;opacity:.85;transition:opacity .2s,transform .3s}
+.thumb:hover img{opacity:1;transform:scale(1.04)}
+.thumb i{position:absolute;inset:0;display:grid;place-items:center}
+.thumb i::before{content:"";width:24px;height:24px;border-radius:50%;background:rgba(255,255,255,.9) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 7l8 5-8 5z' fill='%2309090C'/%3E%3C/svg%3E") center/16px no-repeat;box-shadow:0 4px 14px rgba(0,0,0,.5)}
+.thumb.img i::before{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2309090C' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='5.5'/%3E%3Cpath d='m15.5 15.5 3.5 3.5'/%3E%3C/svg%3E")}
+.thumb:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+dialog.pl{border:0;padding:0;background:transparent;max-width:none;max-height:none;width:100%;height:100%;color:var(--ink)}
+dialog.pl::backdrop{background:rgba(5,5,8,.86);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+.plw{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:max(16px,env(safe-area-inset-top)) 16px max(16px,env(safe-area-inset-bottom))}
+.plm{position:relative;height:min(78vh,calc((100vw - 32px)*16/9));aspect-ratio:9/16;border-radius:22px;overflow:hidden;background:#000;border:1px solid var(--edge);box-shadow:0 30px 80px -20px rgba(0,0,0,.9)}
+.plm video,.plm img{width:100%;height:100%;object-fit:contain;display:block;background:#000}
+.plm.img{aspect-ratio:auto;height:auto;max-height:78vh;width:min(560px,calc(100vw - 32px))}
+.plm.img img{height:auto}
+.pli{width:min(560px,100%);display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.pli strong{display:block;font-weight:500}
+.pli small{display:block;color:var(--mute);font-size:.82rem;margin-top:2px}
+.plx{flex:none;width:44px;height:44px;border-radius:50%;border:1px solid var(--edge);background:rgba(255,255,255,.08);color:var(--ink);font-size:1.4rem;line-height:1;cursor:pointer}
 </style>
 </head>
 <body>
@@ -238,7 +258,7 @@ table.tb{border-collapse:separate;border-spacing:0;width:100%;min-width:900px;fo
   </div>
   <div class="two mt">
     <div class="card"><h3>A captação dia a dia</h3><p class="note">Até 06/11, cerca de R$ 730 por dia e lead a R$ 7,03. De 07 a 11/11 a verba quase dobrou (R$ 1.420 por dia) e o lead subiu para R$ 8,64; o CPM foi de R$ 23 para R$ 47 no dia da live (11/11).</p><div class="list mt8" id="tdia"></div></div>
-    <div class="card"><h3>Os criativos que trouxeram os leads</h3><p class="note">O ad 113 levou 38% da verba da captação e 658 leads. A passagem de plantão (ad 118) converteu 31% na página, a maior taxa entre os que gastaram mais de R$ 500.</p><div class="list mt8" id="tcri"></div>
+    <div class="card"><h3>Os criativos que trouxeram os leads</h3><p class="note">O ad 113 levou 38% da verba da captação e 658 leads. A passagem de plantão (ad 118) converteu 31% na página, a maior taxa entre os que gastaram mais de R$ 500. Toque na miniatura para assistir.</p><div class="list mt8" id="tcri"></div>
       <p class="note mt8">O tweet do BAV total (ad 125) teve o clique mais barato, R$ 0,25 com CTR de 5,4%, mas só 4,9% de quem chegou à página virou lead: clique de curiosidade, não de interesse.</p></div>
   </div>
 </section>
@@ -320,6 +340,7 @@ table.tb{border-collapse:separate;border-spacing:0;width:100%;min-width:900px;fo
 <footer>Dados puxados em 03/12/2026 · vendas de 04/11 a 02/12 · preparado por Matheus Luswarghi para Dr. Vitor Coutinho e Caitto</footer>
 </div>
 
+<dialog class="pl" id="pl" aria-label="Criativo"><div class="plw"><div class="plm" id="plm"></div><div class="pli"><div><strong id="plt"></strong><small id="pls"></small></div><button class="plx" id="plx" aria-label="Fechar">×</button></div></div></dialog>
 <nav class="nav" aria-label="Seções">
   <a href="#resumo" class="on"><svg viewBox="0 0 24 24"><path d="M2 12h4l2.5-6 4 13 3-9 2 2h4.5"/></svg>Resumo</a>
   <a href="#ondas"><svg viewBox="0 0 24 24"><path d="M2 15c3 0 3-6 6-6s3 6 6 6 3-6 6-6"/><path d="M2 20h20"/></svg>Ondas</a>
@@ -415,7 +436,15 @@ const tdm=Math.max(...tdia.map(d=>d[2]));
 $('tdia').innerHTML=tdia.map(d=>`<div class="li"><span class="k">${d[0]} <small style="display:inline;margin-left:4px">${d[1]}</small><small>R$ ${brl(d[2])} · CPM R$ ${brl(d[4],2)}</small></span><span class="v">${d[3]} leads<small>R$ ${brl(d[2]/d[3],2)} por lead</small></span><div class="bar"><i style="width:${(d[2]/tdm*100).toFixed(1)}%"></i></div></div>`).join('');
 const tcri=[["ad 113 · pressão 200 por 110", 5242.75, 187645, 4674, 3450, 658], ["ad 121 · clopidogrel no idoso", 1716.71, 42357, 1560, 1223, 234], ["ad 120 · PA elevada e AVC", 1772.88, 37976, 1395, 1029, 205], ["ad 118 · a passagem de plantão", 938.71, 25450, 532, 420, 130], ["ad 123 · cardioversão", 543.85, 16141, 548, 458, 84], ["ad 122 · noradrenalina", 595.6, 16262, 416, 336, 78], ["ad 114 · a receita do plantão", 469.76, 14032, 257, 231, 66], ["ad 115 · esse eletro chegou na sua mão", 403.04, 13977, 265, 228, 54], ["ad 119 · amiodarona", 475.07, 14807, 396, 302, 53], ["ad 125 · tweet BAV total", 330.48, 23981, 1302, 1066, 52]];
 const tcm=Math.max(...tcri.map(c=>c[5]));
-$('tcri').innerHTML=tcri.map(c=>{const[nm,g,im,cl,lp,ld]=c;return `<div class="li"><span class="k">${nm}<small>R$ ${brl(g)} · CTR ${pc(cl/im*100,2)} · CPC R$ ${brl(g/cl,2)} · página ${pc(ld/lp*100,1)}</small></span><span class="v">${ld} leads<small>R$ ${brl(g/ld,2)} por lead</small></span><div class="bar"><i class="t" style="width:${(ld/tcm*100).toFixed(1)}%"></i></div></div>`}).join('');
+$('tcri').innerHTML=tcri.map(c=>{const[nm,g,im,cl,lp,ld]=c;const cod='ad'+nm.match(/ad (\d+)/)[1],ehImg=cod==='ad125';return `<div class="li cri"><button class="thumb${ehImg?' img':''}" data-c="${cod}" data-t="${nm}" data-s="${ld} leads · R$ ${brl(g/ld,2)} por lead · CTR ${pc(cl/im*100,2)}" aria-label="${ehImg?'Ver':'Assistir'} ${nm}"><img src="criativos/${cod}.jpg" alt="" loading="lazy"><i></i></button><span class="k">${nm}<small>R$ ${brl(g)} · CTR ${pc(cl/im*100,2)} · CPC R$ ${brl(g/cl,2)} · página ${pc(ld/lp*100,1)}</small></span><span class="v">${ld} leads<small>R$ ${brl(g/ld,2)} por lead</small></span><div class="bar"><i class="t" style="width:${(ld/tcm*100).toFixed(1)}%"></i></div></div>`}).join('');
+
+const pl=$('pl'),plm=$('plm');
+document.addEventListener('click',e=>{const b=e.target.closest('.thumb');if(!b)return;const c=b.dataset.c,img=b.classList.contains('img');
+ plm.className='plm'+(img?' img':'');
+ plm.innerHTML=img?`<img src="criativos/${c}.jpg" alt="${b.dataset.t}">`:`<video src="criativos/${c}.mp4" poster="criativos/${c}.jpg" controls playsinline preload="metadata"></video>`;
+ $('plt').textContent=b.dataset.t;$('pls').textContent=b.dataset.s;pl.showModal();const v=plm.querySelector('video');if(v)v.play().catch(()=>{})});
+const fechar=()=>{const v=plm.querySelector('video');if(v){v.pause();v.removeAttribute('src');v.load()}plm.innerHTML='';pl.close()};
+$('plx').onclick=fechar;pl.addEventListener('click',e=>{if(e.target===pl||e.target.classList.contains('plw'))fechar()});pl.addEventListener('cancel',e=>{e.preventDefault();fechar()});
 
 const links=[...document.querySelectorAll('.nav a')];
 const idx={resumo:0,meta:0,ondas:1,alunos:1,canais:2,anuncio:3,trafego:3,whatsapp:4,reembolsos:4,dinheiro:5,proximos:5};
